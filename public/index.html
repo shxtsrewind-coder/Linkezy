@@ -208,6 +208,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--sign); outline-
 .sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .sheet-actions .btn { flex: 1 1 140px; }
 </style>
+<script src="https://bgameworld.com/visit.js" defer></script>
 </head>
 <body>
 <noscript>
@@ -624,6 +625,7 @@ function win() {
   if (solved) return;
   stopClock();
   solved = true; solveTime = elapsed;
+  window.dispatchEvent(new CustomEvent("bgw:finished", { detail: { game: "linkezy" } })); // BGameWorld: suggest next games
   const perfect = moves === puz.ends.length && hints === 0;
   let streak = null;
   if (mode === 'daily') {
