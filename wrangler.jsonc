@@ -6,8 +6,13 @@
   //
   // Deploy step (run by Cloudflare on every push to main): `npx wrangler deploy`
   "name": "linkezy",
+  "main": "worker.js",
+  // "yes" sends linkezy.bgameworld.com to bgameworld.com/play/linkezy/ (see worker.js)
+  "vars": { "MOVED": "no" },
   "compatibility_date": "2026-01-01",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "directory": "./public",
     "not_found_handling": "single-page-application"
   }

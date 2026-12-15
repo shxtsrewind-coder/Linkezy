@@ -1,6 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <script>
+      // Moved from linkezy.bgameworld.com: once per browser, copy over what this game saved
+      // there (see __bgw-handover.html), then reload so the game picks it up.
+      (function () {
+        var OLD = "https:/" + "/linkezy.bgameworld.com", // kept apart so link updates leave it alone
+            FLAG = "bgw-moved:linkezy", TRIES = FLAG + ":tries";
+        if (location.hostname !== "bgameworld.com") return;
+        try { if (localStorage.getItem(FLAG)) return; var n = +(localStorage.getItem(TRIES) || 0); if (n >= 3) return; localStorage.setItem(TRIES, n + 1); } catch (e) { return; }
+        var frame = document.createElement("iframe"), done = false;
+        function finish(changed) {
+          if (done) return; done = true;
+          removeEventListener("message", onMessage); frame.remove();
+          if (changed === undefined) return; // no answer: try again next visit
+          try { localStorage.setItem(FLAG, "1"); localStorage.removeItem(TRIES); } catch (e) {}
+          if (changed) location.reload();
+        }
+        function onMessage(e) {
+          if (e.origin !== OLD || !e.data || e.data.bgwHandover !== 1) return;
+          var items = e.data.items || {}, changed = false;
+          for (var k in items) try { if (localStorage.getItem(k) !== items[k]) { localStorage.setItem(k, items[k]); changed = true; } } catch (x) {}
+          finish(changed);
+        }
+        addEventListener("message", onMessage);
+        frame.hidden = true; frame.setAttribute("aria-hidden", "true"); frame.tabIndex = -1;
+        frame.src = OLD + "/__bgw-handover.html";
+        document.documentElement.appendChild(frame);
+        setTimeout(function () { finish(); }, 8000);
+      })();
+    </script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -8,7 +38,7 @@
 <title>Linkezy — Free Daily Dot Connect Puzzle</title>
 <meta name="description" content="Join each pair of dots with a line, never cross another line, and fill every square. A new board every day plus 100 levels from 5×5 to 12×12.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://linkezy.bgameworld.com/">
+<link rel="canonical" href="https://bgameworld.com/play/linkezy/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121213">
 <meta name="author" content="bgameworld.com">
@@ -18,8 +48,8 @@
 <meta property="og:title" content="Linkezy — Free Daily Dot Connect Puzzle">
 <meta property="og:description" content="Join each pair of dots, never cross a line, and fill every square. A new board every day plus 100 levels.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://linkezy.bgameworld.com/">
-<meta property="og:image" content="https://linkezy.bgameworld.com/og-image.jpg">
+<meta property="og:url" content="https://bgameworld.com/play/linkezy/">
+<meta property="og:image" content="https://bgameworld.com/play/linkezy/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,15 +60,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linkezy — Free Daily Dot Connect Puzzle">
 <meta name="twitter:description" content="Join each pair of dots, never cross a line, and fill every square. A new board every day plus 100 levels.">
-<meta name="twitter:image" content="https://linkezy.bgameworld.com/og-image.jpg">
+<meta name="twitter:image" content="https://bgameworld.com/play/linkezy/og-image.jpg">
 <meta name="twitter:image:alt" content="Linkezy — a grid of coloured lines joining pairs of dots">
 
 <!-- Icons & home-screen install -->
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/play/linkezy/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/play/linkezy/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/play/linkezy/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/play/linkezy/apple-touch-icon.png">
+<link rel="manifest" href="/play/linkezy/site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Linkezy">
@@ -49,8 +79,8 @@
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Linkezy",
-  "url": "https://linkezy.bgameworld.com/",
-  "image": "https://linkezy.bgameworld.com/og-image.jpg",
+  "url": "https://bgameworld.com/play/linkezy/",
+  "image": "https://bgameworld.com/play/linkezy/og-image.jpg",
   "description": "Join each pair of dots with a line, never cross another line, and fill every square. A new board every day plus 100 levels from 5×5 to 12×12.",
   "genre": ["Puzzle", "Logic Puzzle", "Dot Connect"],
   "gamePlatform": "Web browser",
@@ -215,7 +245,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--sign); outline-
   <h1>Linkezy — a free daily dot-connect puzzle</h1>
   <p>Drag a line between each pair of matching dots. Lines can't cross, and every square on the board has to be covered. There's a new board every day, the same for every player, growing from 7×7 on Monday to 11×11 at the weekend, plus 100 numbered levels from 5×5 to 12×12. Linkezy needs JavaScript to play.</p>
   <div data-bgw-more-games data-game="linkezy">
-  <p>More free games at <a href="https://bgameworld.com/">bgameworld.com</a>: <a href="https://wordezy.bgameworld.com/">Wordezy</a>, <a href="https://wordezysearch.bgameworld.com/">Wordezy Search</a>, <a href="https://wordezyscramble.bgameworld.com/">Wordezy Scramble</a>, <a href="https://wordezyladder.bgameworld.com/">Wordezy Ladder</a>, <a href="https://sortezy.bgameworld.com/">Sortezy</a>, <a href="https://lingoezy.bgameworld.com/">Lingoezy</a>, <a href="https://whenandwhere.bgameworld.com/">When &amp; Where</a>.</p>
+  <p>More free games at <a href="https://bgameworld.com/">bgameworld.com</a>: <a href="https://bgameworld.com/play/wordezy/">Wordezy</a>, <a href="https://bgameworld.com/play/wordezy-search/">Wordezy Search</a>, <a href="https://bgameworld.com/play/wordezy-scramble/">Wordezy Scramble</a>, <a href="https://bgameworld.com/play/wordezy-ladder/">Wordezy Ladder</a>, <a href="https://bgameworld.com/play/sortezy/">Sortezy</a>, <a href="https://bgameworld.com/play/lingoezy/">Lingoezy</a>, <a href="https://bgameworld.com/play/when-and-where/">When &amp; Where</a>.</p>
   </div>
 </noscript>
 
@@ -324,7 +354,7 @@ const SUPABASE_URL = '';
 const SUPABASE_ANON_KEY = '';
 const LAUNCH_DATE = '2026-10-11';       // daily line No. 1
 const LEVEL_COUNT = 100;
-const SITE = /bgameworld\.com$/.test(location.hostname) ? location.origin : 'https://linkezy.bgameworld.com';
+const SITE = 'https://bgameworld.com/play/linkezy/';
 
 // ---------------- core (generator + rules) ----------------
 function hashStr(str) {
